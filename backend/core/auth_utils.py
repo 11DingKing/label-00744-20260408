@@ -39,6 +39,18 @@ def decode_token(token: str) -> dict:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="无效的认证令牌")
 
 
+async def get_current_user_from_token(token: str, db: AsyncSession) -> Optional[User]:
+    """从 token 中获取用户信息（不依赖 FastAPI 依赖注入）"""
+    try:
+        payload = decode_token(token)
+        user_id = int(payload.get("sub", 0))
+        result = await db.execute(select(User).where(User.id == user_id))
+        user = result.scalar_one_or_none()
+        return user
+    except Exception:
+        return None
+
+
 async def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(security),
     db: AsyncSession = Depends(get_db),

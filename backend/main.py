@@ -18,6 +18,7 @@ from core.exceptions import (
     http_exception_handler,
     validation_exception_handler,
 )
+from core.rate_limit import RateLimitMiddleware
 from db.mysql_oper import engine, Base
 
 
@@ -48,6 +49,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.add_middleware(RequestLoggingMiddleware)
+app.add_middleware(RateLimitMiddleware)
 
 # 异常处理（统一 JSON 响应格式）
 app.add_exception_handler(BusinessException, business_exception_handler)
