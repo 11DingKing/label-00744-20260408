@@ -1,0 +1,310 @@
+@use 'variables' as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--app-font-family, $font-serif);
+  color: var(--app-text-color, $text-primary);
+  background-color: var(--app-bg-color, $bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  height: 100%;
+}
+
+// ========== Element Plus 主题覆盖 ==========
+:root {
+  --el-color-primary: #{$color-primary};
+  --el-color-primary-light-3: #{$color-primary-light};
+  --el-color-primary-light-5: #{$color-accent};
+  --el-color-primary-light-7: #{$bg-secondary};
+  --el-color-primary-light-9: #{$bg-primary};
+  --el-color-primary-dark-2: #{$color-primary-dark};
+  --el-border-radius-base: #{$radius-sm};
+  --el-font-family: #{$font-sans};
+  --el-fill-color-blank: #{$bg-card};
+}
+
+// ========== Element Plus 分页中文化 & 美化 ==========
+.el-pagination {
+  font-family: $font-sans;
+
+  .el-pagination__total {
+    font-size: 13px;
+    color: $text-secondary;
+  }
+
+  .el-pagination__jump {
+    font-size: 13px;
+    color: $text-secondary;
+  }
+
+  .btn-prev, .btn-next {
+    background: $bg-card;
+    border: 1px solid $border-light;
+    border-radius: $radius-sm;
+    transition: all $transition-normal;
+
+    &:hover:not(:disabled) {
+      color: $color-primary;
+      border-color: $color-primary;
+    }
+  }
+
+  .el-pager li {
+    background: $bg-card;
+    border: 1px solid $border-light;
+    border-radius: $radius-sm;
+    font-weight: 450;
+    transition: all $transition-normal;
+    min-width: 34px;
+
+    &:hover {
+      color: $color-primary;
+      border-color: $color-accent;
+    }
+
+    &.is-active {
+      background: $color-primary;
+      border-color: $color-primary;
+      color: white;
+    }
+  }
+}
+
+// ========== Element Plus Empty 中文化 ==========
+.el-empty {
+  padding: 48px 0;
+
+  .el-empty__description p {
+    font-family: $font-sans;
+    font-size: 14px;
+    color: $text-muted;
+  }
+
+  .el-empty__image svg {
+    opacity: 0.5;
+  }
+}
+
+// ========== Element Plus Dialog 美化 ==========
+.el-dialog {
+  border-radius: $radius-lg !important;
+  overflow: hidden;
+  box-shadow: $shadow-lg, 0 0 0 1px rgba(212, 197, 176, 0.15) !important;
+
+  .el-dialog__header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid $border-light;
+    margin-right: 0;
+
+    .el-dialog__title {
+      font-family: $font-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: $text-primary;
+    }
+
+    .el-dialog__headerbtn {
+      top: 18px;
+      right: 20px;
+      width: 32px;
+      height: 32px;
+      border-radius: $radius-sm;
+      transition: all $transition-normal;
+
+      &:hover {
+        background: $bg-secondary;
+      }
+
+      .el-dialog__close {
+        color: $text-muted;
+        font-size: 16px;
+      }
+    }
+  }
+
+  .el-dialog__body {
+    padding: 24px;
+  }
+
+  .el-dialog__footer {
+    padding: 16px 24px 20px;
+    border-top: 1px solid $border-light;
+  }
+}
+
+.el-overlay {
+  background-color: rgba(44, 24, 16, 0.3) !important;
+  backdrop-filter: blur(4px);
+}
+
+// ========== Element Plus Table 美化 ==========
+.el-table {
+  font-family: $font-sans;
+  border-radius: $radius-md;
+  overflow: hidden;
+
+  --el-table-border-color: #{$border-light};
+  --el-table-header-bg-color: #{$bg-secondary};
+  --el-table-row-hover-bg-color: rgba(139, 69, 19, 0.03);
+  --el-table-bg-color: #{$bg-card};
+
+  th.el-table__cell {
+    font-weight: 600;
+    font-size: 13px;
+    color: $text-secondary;
+  }
+
+  td.el-table__cell {
+    font-size: 13px;
+    color: $text-primary;
+  }
+
+  .el-table__empty-text {
+    font-family: $font-sans;
+    color: $text-muted;
+    font-size: 14px;
+  }
+}
+
+// ========== Element Plus Select 美化 ==========
+.el-select-dropdown {
+  border-radius: $radius-md !important;
+  border: 1px solid $border-light !important;
+  box-shadow: $shadow-md !important;
+
+  .el-select-dropdown__item {
+    font-family: $font-sans;
+    font-size: 13px;
+    height: 34px;
+    line-height: 34px;
+    border-radius: 6px;
+    margin: 2px 4px;
+    padding: 0 12px;
+    transition: all $transition-fast;
+
+    &.is-hovering {
+      background: $bg-secondary;
+    }
+
+    &.is-selected {
+      color: $color-primary;
+      font-weight: 500;
+    }
+  }
+}
+
+// 字体选择器下拉优化
+.font-select-popper {
+  .el-select-dropdown__item {
+    font-size: 14px;
+    height: 36px;
+    line-height: 36px;
+  }
+}
+
+// ========== Element Plus Input 美化 ==========
+.el-input__wrapper {
+  transition: all $transition-normal !important;
+}
+
+// ========== Element Plus Loading 美化 ==========
+.el-loading-mask {
+  background-color: rgba(245, 240, 232, 0.75) !important;
+  backdrop-filter: blur(2px);
+}
+
+.el-loading-spinner {
+  .circular {
+    width: 36px;
+    height: 36px;
+  }
+
+  .path {
+    stroke: $color-primary !important;
+  }
+
+  .el-loading-text {
+    font-family: $font-sans;
+    color: $text-secondary;
+    font-size: 13px;
+  }
+}
+
+// ========== 滚动条美化 ==========
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba($border-color, 0.6);
+  border-radius: $radius-full;
+
+  &:hover {
+    background: $text-muted;
+  }
+}
+
+// ========== 选中文字颜色 ==========
+::selection {
+  background: rgba($color-primary, 0.12);
+  color: $color-primary-dark;
+}
+
+// ========== 页面切换动画 ==========
+.page-fade-enter-active {
+  animation: page-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-fade-leave-active {
+  animation: page-out 0.2s ease;
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes page-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+// ========== 通用动画工具类 ==========
+.animate-fade-in {
+  animation: fadeIn 0.5s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.stagger-item {
+  opacity: 0;
+  animation: staggerIn 0.4s ease both;
+}
+
+@for $i from 1 through 20 {
+  .stagger-item:nth-child(#{$i}) {
+    animation-delay: #{$i * 0.04}s;
+  }
+}
+
+@keyframes staggerIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
